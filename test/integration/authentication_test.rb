@@ -69,7 +69,7 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
   end
 
   test "forgot password emails a link that sets a new password, once" do
-    assert_enqueued_emails 1 do
+    assert_emails 1 do
       post forgot_password_path, params: { email: "RG@example.com" }
     end
     follow_redirect!
@@ -91,11 +91,28 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
   end
 
   test "an unknown email gets the same page and no email" do
-    assert_no_enqueued_emails do
+    assert_no_emails do
       post forgot_password_path, params: { email: "nobody@example.com" }
     end
     follow_redirect!
     assert_select "h1", "Check your email"
+  end
+
+  test "a reset email that fails to send still shows Check your email" do
+    failing = Class.new do
+      def initialize(*) = nil
+      def deliver!(_mail) = raise("Resend is down")
+    end
+    ActionMailer::Base.add_delivery_method :failing, failing
+    PasswordsMailer.delivery_method = :failing
+    PasswordsMailer.raise_delivery_errors = true # make sure the error reaches the controller
+
+    post forgot_password_path, params: { email: "rg@example.com" }
+    follow_redirect!
+    assert_select "h1", "Check your email"
+  ensure
+    PasswordsMailer.delivery_method = :test
+    PasswordsMailer.raise_delivery_errors = ActionMailer::Base.raise_delivery_errors
   end
 
   test "new passwords that don't match are shown again with a message" do
@@ -103,6 +120,18 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
     put password_path(token), params: { password: "newpass99", password_confirmation: "newpass98" }
     assert_response :unprocessable_content
     assert_select "#password_confirmation-error", /don't match/
+  end
+
+  test "logging in deletes expired sessions" do
+    user = users(:ricardo)
+    stale = user.sessions.create!(user_agent: "old", ip_address: "1.2.3.4")
+    stale.update_columns(last_active_at: 31.days.ago)   # past Session::IDLE_TIMEOUT
+    fresh = user.sessions.create!(user_agent: "new", ip_address: "1.2.3.4")
+
+    post login_path, params: { email_address: "rg@example.com", password: "password1" }
+
+    assert_not Session.exists?(stale.id)
+    assert Session.exists?(fresh.id)
   end
 
   private

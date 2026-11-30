@@ -41,18 +41,23 @@ class ComicsController < ApplicationController
   # View issue: any issue in the catalogue, with your copy of it if you have one.
   # An unknown id raises RecordNotFound, which Rails turns into the 404 page.
   def show
-    @issue = Issue.includes(series: :publisher).find(params[:id])
+    @issue = Issue.visible_to(Current.user).includes(series: :publisher).find(params[:id])
+    @issue.load_details!                                            # ← NEW: was line 47, the perform_later
     @item = Current.user.collection_items.find_by(issue: @issue)
-    @previous_issue, @next_issue = @issue.neighbours
-    ImportIssueDetailsJob.perform_later(@issue) if @issue.needs_details?
+    @previous_issue, @next_issue = @issue.neighbours(Current.user)
   end
 
   # Add comics page: the one-comic form, "Added just now" and bulk add.
   def new
     stash = Stash.new(Current.user)
-    @series_options = stash.series.order(:sort_name).map do |series|
+    mine = stash.series.order(:sort_name).map do |series|
       [ series.display_name, "#{series.owned_count} of #{series.released_count}" ]
     end
+    # Imported series you don't collect yet, so a new import can be picked straight away.
+    catalogue = Series.where.not(metron_id: nil).where.not(id: stash.series.select(:id))
+                      .order(:sort_name).limit(300)
+                      .map { |series| [ series.display_name, "In the catalogue" ] }
+    @series_options = mine + catalogue
     @just_added = Current.user.collection_items.where(created_at: 1.hour.ago..)
                              .includes(issue: :series).order(created_at: :desc).limit(5)
   end
@@ -73,7 +78,7 @@ class ComicsController < ApplicationController
   # the dashboard). Both change one thing, whether you own this issue, so they
   # share the RESTful update action, and come back to the page you were on.
   def update
-    issue = Issue.find(params[:id])
+    issue = Issue.visible_to(Current.user).find(params[:id])
     if params.expect(comic: [ :owned ])[:owned] == "true"
       Current.user.collect!(issue)
       flash[:undo] = issue.id # the message offers Undo
@@ -105,7 +110,7 @@ class ComicsController < ApplicationController
 
   # "Undo" in Added just now.
   def destroy
-    issue = Issue.find(params[:id])
+    issue = Issue.visible_to(Current.user).find(params[:id])
     Current.user.uncollect!(issue)
     redirect_to new_comic_path, notice: "Removed #{issue} from your collection."
   end

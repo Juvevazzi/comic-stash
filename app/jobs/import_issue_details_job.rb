@@ -3,7 +3,6 @@
 # issue that hasn't got them yet, so the page itself never waits on Metron.
 class ImportIssueDetailsJob < ApplicationJob
   queue_as :default
-
   retry_on Longbox::Metron::RateLimited, wait: 1.minute, attempts: 5
   retry_on Longbox::Metron::ServerError, wait: :polynomially_longer, attempts: 5
   discard_on Longbox::Metron::NotFound
