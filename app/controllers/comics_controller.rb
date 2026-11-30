@@ -42,9 +42,9 @@ class ComicsController < ApplicationController
   # An unknown id raises RecordNotFound, which Rails turns into the 404 page.
   def show
     @issue = Issue.visible_to(Current.user).includes(series: :publisher).find(params[:id])
+    @issue.load_details!                                            # ← NEW: was line 47, the perform_later
     @item = Current.user.collection_items.find_by(issue: @issue)
     @previous_issue, @next_issue = @issue.neighbours(Current.user)
-    ImportIssueDetailsJob.perform_later(@issue) if @issue.needs_details?
   end
 
   # Add comics page: the one-comic form, "Added just now" and bulk add.

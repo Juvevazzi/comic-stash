@@ -3,7 +3,7 @@
 # metron_id, so a second import updates them instead of making copies.
 class MetronImport
   class << self
-    attr_writer :client
+    attr_writer :client, :interactive_client
 
     # The real client, built from the API token in credentials (step 19).
     # Tests set MetronImport.client to a fake instead.

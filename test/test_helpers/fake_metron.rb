@@ -22,7 +22,11 @@ class FakeMetron
     yield
   end
 
+  # A missing fixture file is a 404, as Metron would answer for an unknown id.
   def read(name)
-    JSON.parse(File.read(Rails.root.join("test/fixtures/files/metron/#{name}.json")))
+    path = Rails.root.join("test/fixtures/files/metron/#{name}.json")
+    raise Longbox::Metron::NotFound, "no fixture #{name}.json" unless path.exist?
+
+    JSON.parse(path.read)
   end
 end
