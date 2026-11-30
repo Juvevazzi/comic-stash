@@ -5,7 +5,12 @@ require "test_helper"
 class ViewIssueTest < ActionDispatch::IntegrationTest
   include ActiveJob::TestHelper
 
-  setup { sign_in_as users(:ricardo) }
+  setup do
+    sign_in_as users(:ricardo)
+    MetronImport.interactive_client = FakeMetron.new
+  end
+
+  teardown { MetronImport.interactive_client = nil }
 
   test "an owned issue shows its details and a remove button" do
     issue = issues(:paper_moons_1)
@@ -40,15 +45,25 @@ class ViewIssueTest < ActionDispatch::IntegrationTest
     assert_select "nav[aria-label='Issues in this series'] a[rel=next][href=?]", comic_path(issues(:paper_moons_4))
   end
 
-  test "an issue without its details queues a Metron import, once it's opened" do
-    assert_enqueued_with(job: ImportIssueDetailsJob, args: [ issues(:paper_moons_2) ]) do
-      get comic_path(issues(:paper_moons_2))
-    end
-    assert_select ".alert-info", /Fetching the credits/
+  test "an issue without its details fetches them from Metron while the page loads" do
+    issue = series(:night_signal).issues.create!(number: "2", metron_id: 9001)
+    get comic_path(issue)
+    assert_response :success
+    assert_equal "The First Pane", issue.reload.title
+    assert_select ".cs-credits dd", "Ines Varga"
   end
 
-  test "an issue that has its details doesn't queue anything" do
-    assert_no_enqueued_jobs(only: ImportIssueDetailsJob) { get comic_path(issues(:paper_moons_1)) }
+  test "an issue that already has its details doesn't call Metron" do
+    get comic_path(issues(:paper_moons_1))
+    assert_empty MetronImport.interactive_client.calls
+  end
+
+  test "when Metron fails, the issue page still loads with a message" do
+    MetronImport.interactive_client = FakeMetron.new(error: Longbox::Metron::ServerError.new("down"))
+    issue = series(:night_signal).issues.create!(number: "2", metron_id: 9001)
+    get comic_path(issue)
+    assert_response :success
+    assert_select ".alert-info", /Metron didn't answer/
   end
 
   test "an unknown comic is a 404 page, not an error" do
@@ -62,5 +77,18 @@ class ViewIssueTest < ActionDispatch::IntegrationTest
     assert_redirected_to comic_path(issue)
     follow_redirect!
     assert_select ".alert", /Paper Moons Vol. 2 #3 is in your stash/
+  end
+  test "opening an issue twice calls Metron once, then again after an hour" do
+    # NotFound leaves the issue still needing details, so a later view would try again.
+    MetronImport.interactive_client = FakeMetron.new(error: Longbox::Metron::NotFound.new("gone"))
+    issue = series(:night_signal).issues.create!(number: "2", metron_id: 9001)
+
+    2.times { get comic_path(issue) }
+    assert_equal [ [ :issue, 9001 ] ], MetronImport.interactive_client.calls
+
+    travel 61.minutes do
+      get comic_path(issue)
+    end
+    assert_equal 2, MetronImport.interactive_client.calls.size
   end
 end

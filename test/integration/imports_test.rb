@@ -25,11 +25,13 @@ class ImportsTest < ActionDispatch::IntegrationTest
     assert_select "a[href=?]", new_import_path
   end
 
-  test "import queues the job and comes straight back" do
-    assert_enqueued_with(job: ImportSeriesJob, args: [ 501 ]) do
-      post imports_path, params: { metron_id: "501" }
+  test "import brings the series in while you wait, then opens Add comics" do
+    assert_difference -> { Series.count }, 1 do
+      post imports_path, params: { metron_id: "501", q: "glass" }
     end
-    assert_redirected_to new_import_path
+    assert Series.exists?(metron_id: 501)
+    assert_redirected_to new_comic_path(series: "Glasshouse")
+    assert_no_enqueued_jobs
   end
 
   test "Metron being down is a message, not an error page" do
@@ -37,5 +39,19 @@ class ImportsTest < ActionDispatch::IntegrationTest
     get new_import_path(q: "glass")
     assert_response :success
     assert_select ".alert-danger", /Metron isn't answering/
+  end
+  {
+    Longbox::Metron::RateLimited.new(retry_after: 30) => /Metron is busy/,
+    Longbox::Metron::NotFound.new("gone")             => /doesn't have that series/,
+    Longbox::Metron::ServerError.new("down")          => /didn't work/
+  }.each do |error, message|
+    test "#{error.class.name.demodulize} on import goes back to the search with a message" do
+      MetronImport.client = FakeMetron.new(error: error)
+      assert_no_difference -> { Series.count } do
+        post imports_path, params: { metron_id: "501", q: "glass" }
+      end
+      assert_redirected_to new_import_path(q: "glass")
+      assert_match message, flash[:alert]
+    end
   end
 end

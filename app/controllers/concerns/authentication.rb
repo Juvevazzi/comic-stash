@@ -55,6 +55,7 @@ module Authentication
     # remember: true is "Keep me logged in": a cookie that lasts as long as a
     # session may (Session::MAX_AGE, one year). Otherwise it ends when the browser closes.
     def start_new_session_for(user, remember: false)
+      Session.expired.delete_all
       user.sessions.create!(user_agent: request.user_agent, ip_address: request.remote_ip).tap do |session|
         Current.session = session
         cookie = { value: session.id, httponly: true, same_site: :lax }

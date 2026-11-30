@@ -122,6 +122,18 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
     assert_select "#password_confirmation-error", /don't match/
   end
 
+  test "logging in deletes expired sessions" do
+    user = users(:ricardo)
+    stale = user.sessions.create!(user_agent: "old", ip_address: "1.2.3.4")
+    stale.update_columns(last_active_at: 31.days.ago)   # past Session::IDLE_TIMEOUT
+    fresh = user.sessions.create!(user_agent: "new", ip_address: "1.2.3.4")
+
+    post login_path, params: { email_address: "rg@example.com", password: "password1" }
+
+    assert_not Session.exists?(stale.id)
+    assert Session.exists?(fresh.id)
+  end
+
   private
 
   # The Set-Cookie line for the login cookie in the last response.

@@ -71,15 +71,15 @@ class Issue < ApplicationRecord
 
   DETAILS_RETRY_AFTER = 1.hour
 
-  # Queues one details fetch, at most once an hour per issue, however many
-  # people open it. The UPDATE only succeeds for the first request.
-  def request_details!
-    return unless needs_details?
+  # Fills in credits, description and price from Metron while the page loads.
+  # Only the first view in an hour tries, and a slow or failing Metron just
+  # means the page shows without details this time.
+  def load_details!
+    return unless needs_details? && claim_details_fetch!
 
-    claimed = Issue.where(id: id)
-                  .where("details_requested_at IS NULL OR details_requested_at < ?", DETAILS_RETRY_AFTER.ago)
-                  .update_all(details_requested_at: Time.current)
-    ImportIssueDetailsJob.perform_later(self) if claimed == 1
+    MetronImport.new(client: MetronImport.interactive_client).import_issue_details(self)
+  rescue Longbox::Metron::Error => error
+    Rails.logger.warn("[metron] details for issue #{id} failed: #{error.class}")
   end
 
   # The issues either side of this one in its series: [previous, next],
@@ -91,6 +91,13 @@ class Issue < ApplicationRecord
   end
 
   private
+
+  # One atomic UPDATE, so two people opening the issue at once don't both fetch.
+  def claim_details_fetch!
+    Issue.where(id: id)
+         .where("details_requested_at IS NULL OR details_requested_at < ?", DETAILS_RETRY_AFTER.ago)
+         .update_all(details_requested_at: Time.current) == 1
+  end
 
   # The number at the start of the issue number: "12" -> 12, "1.5" -> 1.5, "½" -> nil.
   def set_sort_number
