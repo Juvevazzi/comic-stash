@@ -1348,3 +1348,56 @@
   text-transform: uppercase;
   transform: rotate(-4deg);
 }
+
+// Tick your issues (series_picks/show) -----------------------------------------
+// Each tile is the label of a hidden checkbox (.btn-check), drawn like the
+// .cs-issue tiles: unticked = missing (dashed), ticked = owned.
+.cs-pick-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  min-height: 2.75rem; // 44px touch target
+  border: 2px dashed var(--missing);
+  border-radius: var(--radius-sm);
+  background: var(--missing-soft);
+  color: var(--missing);
+  font: 700 0.875rem/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+}
+.btn-check:checked + .cs-pick-tile {
+  background: var(--owned);
+  color: var(--on-cyan);
+  border: 2px solid var(--ink);
+}
+// Locked: an issue that isn't out yet (never counted as missing)
+.btn-check:disabled:not(:checked) + .cs-pick-tile {
+  background: transparent;
+  color: var(--ink-subtle);
+  border: 2px solid var(--line);
+}
+.btn-check:disabled + .cs-pick-tile {
+  cursor: default;
+  transform: none;
+}
+.btn-check:focus-visible + .cs-pick-tile {
+  box-shadow:
+    0 0 0 2px var(--paper),
+    0 0 0 4px var(--focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-pick-tile {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}
