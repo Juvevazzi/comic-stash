@@ -1,8 +1,9 @@
-<%# Import from Metron: find a series on Metron and bring it into the
-    catalogue with all its issues. Search is a GET, so results have their own
-    URL; Import is a POST that queues ImportSeriesJob. %>
-<%= render "shared/page_header", title: "Import from Metron",
-           lead: "Find a series on Metron and bring in every issue, ready to add to your stash.",
+<%# Import a series from Metron. Two ways in: the dialog on Add comics, which
+    loads only the "metron_results" frame from this page, or this page on its
+    own (no JavaScript, or after an import error). Search is a GET, so results
+    have their own URL; Import is a POST. %>
+<%= render "shared/page_header", title: "Import a series",
+           lead: "Find a series on Metron and bring in every issue, then tick the ones you own.",
            breadcrumbs: [ [ "Dashboard", dashboard_path ], [ "Add comics", new_comic_path ] ] %>
 
 <%= form_with url: new_import_path, method: :get, role: "search", class: "cs-panel cs-form-panel mb-4" do |f| %>
@@ -13,32 +14,4 @@
   </div>
 <% end %>
 
-<% if @q.present? && @results.empty? %>
-  <div class="cs-empty">
-    <p class="fw-bold mb-1">Nothing from Metron for “<%= @q %>”</p>
-    <p class="text-body-secondary mb-0">Try fewer words, or add the comic by hand on Add comics.</p>
-  </div>
-<% elsif @results.any? %>
-  <ul class="cs-row-list" aria-label="Series on Metron">
-    <% @results.each do |row| %>
-      <li class="align-items-center">
-        <div class="cs-grow">
-          <span class="d-block fw-bold"><%= row["series"] %></span>
-          <span class="small text-body-secondary">
-            Metron <%= row["id"] %><% if row["issue_count"] %> · <%= pluralize(row["issue_count"], "issue") %><% end %>
-          </span>
-        </div>
-                <% if (series = @imported[row["id"]]) %>
-          <span class="cs-status cs-status-owned"><%= icon("check2") %>In the catalogue</span>
-          <%= link_to "Add comics", new_comic_path(series: series.display_name), class: "btn btn-primary btn-sm" %>
-        <% else %>
-          <%= button_to imports_path, params: { metron_id: row["id"], q: @q },
-                        class: "btn btn-secondary btn-sm", "aria-label": "Import #{row["series"]}",
-                        data: { turbo_submits_with: "Importing…" } do %>
-            <%= icon("cloud-download") %> Import
-          <% end %>
-        <% end %>
-      </li>
-    <% end %>
-  </ul>
-<% end %>
+<%= render "imports/results" %>

@@ -25,7 +25,11 @@ Rails.application.routes.draw do
 
   # Import from Metron: search (new, a GET with ?q=) and queue an import (create).
   resources :imports, only: %i[new create]
-  resources :series, only: :index
+  resources :series, only: :index do
+    # Tick your issues, straight after an import: GET shows a tile per issue,
+    # POST adds the ticked ones to your stash. /series/:series_id/pick
+    resource :pick, only: %i[show create], controller: "series_picks"
+  end
   get "gaps", to: "gaps#index", as: :gaps
   get "search", to: "search#index", as: :search
 

@@ -1,0 +1,41 @@
+<%# Tick your issues: every issue in the series as
+    a tile. Each tile is a checkbox (btn-check) and its label. Issues you own
+    are ticked and locked; issues not out yet are locked too. %>
+<%= render "shared/page_header", title: "Tick your issues",
+           lead: "#{@series.display_name} · #{@series.years} · #{pluralize(@issues.size, "issue")}. Tap the ones you own.",
+           breadcrumbs: [ [ "Dashboard", dashboard_path ], [ "Add comics", new_comic_path ] ] %>
+
+<%= form_with url: series_pick_path(@series), class: "card cs-section" do %>
+  <div class="card-body">
+    <fieldset>
+      <legend class="h4">Which issues do you own?</legend>
+
+      <ol class="cs-issue-grid mb-3">
+        <% @issues.each do |issue| %>
+          <% owned = @owned_ids.include?(issue.id) %>
+          <% out = issue.released? %>
+          <li>
+            <%= check_box_tag "issue_ids[]", issue.id, owned, id: "pick-#{issue.id}", class: "btn-check",
+                              disabled: owned || !out, autocomplete: "off" %>
+            <label for="pick-<%= issue.id %>" class="cs-pick-tile">
+              <%= issue.label %>
+              <% if owned %><span class="visually-hidden"> (owned)</span><% end %>
+              <% unless out %><span class="visually-hidden"> (not out yet)</span><% end %>
+            </label>
+          </li>
+        <% end %>
+      </ol>
+
+      <ul class="cs-legend">
+        <li><span class="cs-swatch is-owned"></span>Owned or ticked</li>
+        <li><span class="cs-swatch is-missing"></span>Missing</li>
+        <li><span class="cs-swatch is-upcoming"></span>Not out yet</li>
+      </ul>
+    </fieldset>
+  </div>
+
+  <div class="card-footer d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <%= link_to "Skip for now", new_comic_path(series: @series.display_name) %>
+    <button type="submit" class="btn btn-primary"><%= icon("plus-lg") %> Add ticked issues</button>
+  </div>
+<% end %>

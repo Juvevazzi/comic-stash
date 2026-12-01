@@ -1,0 +1,33 @@
+<%# The Import a series dialog on Add comics. The search form targets the
+    "metron_results" frame, so results load inside the dialog (imports/_results). %>
+<div class="modal fade" id="importSeriesModal" tabindex="-1" aria-labelledby="importSeriesTitle" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header align-items-start">
+        <div>
+          <h2 class="modal-title h4" id="importSeriesTitle">Import a series</h2>
+          <p class="small text-body-secondary mb-0">
+            Find it on Metron. We bring in every issue, then you tick the ones you own.
+          </p>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        <%= form_with url: new_import_path, method: :get, role: "search", class: "mb-3",
+                      data: { turbo_frame: "metron_results" } do |f| %>
+          <%= f.label :q, "Series name", class: "form-label fw-bold", for: "dialog-q" %>
+          <div class="input-group">
+            <%= f.search_field :q, id: "dialog-q", class: "form-control", placeholder: "e.g. Saga",
+                               required: true, autocomplete: "off" %>
+            <button type="submit" class="btn btn-primary"><%= icon("search") %> Search Metron</button>
+          </div>
+        <% end %>
+
+        <%= turbo_frame_tag "metron_results" do %>
+          <p class="small text-body-secondary mb-0">Search Metron to see matching series.</p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

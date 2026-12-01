@@ -1,0 +1,43 @@
+<%# Metron search results, in a Turbo Frame so the Import a series dialog
+    can load just this part of imports/new. Uses @q, @results, @imported, @error. %>
+<%= turbo_frame_tag "metron_results" do %>
+  <% if @error %>
+    <div class="alert alert-danger" role="alert"><%= icon("exclamation-octagon") %><span><%= @error %></span></div>
+
+  <% elsif @q.present? && @results.empty? %>
+    <div class="cs-empty">
+      <p class="fw-bold mb-1">Nothing from Metron for “<%= @q %>”</p>
+      <p class="text-body-secondary mb-0">Try fewer words, or add the comic by hand on Add comics.</p>
+    </div>
+
+  <% elsif @results.any? %>
+    <ul class="cs-row-list" aria-label="Series on Metron">
+      <% @results.each do |row| %>
+        <li class="align-items-center">
+          <div class="cs-grow">
+            <span class="d-block fw-bold"><%= row["series"] %></span>
+            <span class="small text-body-secondary">
+              Metron <%= row["id"] %><% if row["issue_count"] %> · <%= pluralize(row["issue_count"], "issue") %><% end %>
+            </span>
+          </div>
+          <% if (series = @imported[row["id"]]) %>
+            <span class="cs-status cs-status-owned"><%= icon("check2") %>In the catalogue</span>
+            <%# _top: leave the dialog and load the tick page as a full page %>
+            <%= link_to "Tick your issues", series_pick_path(series), class: "btn btn-primary btn-sm",
+                        data: { turbo_frame: "_top" } %>
+          <% else %>
+            <%= button_to imports_path, params: { metron_id: row["id"], q: @q },
+                          form: { data: { turbo_frame: "_top" } },
+                          class: "btn btn-secondary btn-sm", "aria-label": "Import #{row["series"]}",
+                          data: { turbo_submits_with: "Importing…" } do %>
+              <%= icon("cloud-download") %> Import
+            <% end %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+
+  <% else %>
+    <p class="small text-body-secondary mb-0">Search Metron to see matching series.</p>
+  <% end %>
+<% end %>

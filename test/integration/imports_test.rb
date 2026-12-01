@@ -20,17 +20,23 @@ class ImportsTest < ActionDispatch::IntegrationTest
     assert_select "li", text: /Paper Moons \(2022\).*In the catalogue/m
   end
 
-  test "Add comics links to Import from Metron" do
+  test "Add comics opens the Import a series dialog" do
     get new_comic_path
-    assert_select "a[href=?]", new_import_path
+    assert_select "button[data-bs-target='#importSeriesModal']", text: /Import a series/
+    assert_select "#importSeriesModal form[action=?][data-turbo-frame='metron_results']", new_import_path
   end
 
-  test "import brings the series in while you wait, then opens Add comics" do
+  test "search results come back inside the frame the dialog loads" do
+    get new_import_path(q: "glass")
+    assert_select "turbo-frame#metron_results ul[aria-label='Series on Metron'] li", 2
+  end
+
+  test "import brings the series in, then opens Tick your issues" do
     assert_difference -> { Series.count }, 1 do
       post imports_path, params: { metron_id: "501", q: "glass" }
     end
     assert Series.exists?(metron_id: 501)
-    assert_redirected_to new_comic_path(series: "Glasshouse")
+    assert_redirected_to series_pick_path(Series.find_by!(metron_id: 501))
     assert_no_enqueued_jobs
   end
 

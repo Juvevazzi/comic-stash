@@ -15,18 +15,22 @@ class ImportsController < ApplicationController
     @imported = Series.where(metron_id: @results.pluck("id")).index_by(&:metron_id)
   rescue Longbox::Metron::Error
     @results = []
-    flash.now[:alert] = "Metron isn't answering right now. Try again in a minute."
+    # Shown by imports/_results inside the frame, so it appears in the dialog too
+    @error = "Metron isn't answering right now. Try again in a minute."
   end
 
   def create
     metron_id = params.expect(:metron_id).to_i
-    if Series.exists?(metron_id: metron_id)
-      return redirect_to new_import_path(q: params[:q]), notice: "That series is already in the catalogue."
+
+    # Already in the catalogue: skip the import and go straight to ticking
+    if (existing = Series.find_by(metron_id: metron_id))
+      return redirect_to series_pick_path(existing),
+                         notice: "#{existing.display_name} is already in the catalogue. Tick the issues you own."
     end
 
-    series = MetronImport.new.import_series(metron_id)   # ← NEW: was ImportSeriesJob.perform_later
-    redirect_to new_comic_path(series: series.display_name),
-                notice: "Imported #{series.display_name}: #{series.issues.where(added_by_id: nil).count} issues. Add your first one."
+    series = MetronImport.new.import_series(metron_id)
+    redirect_to series_pick_path(series),
+                notice: "Imported #{series.display_name}: #{series.issues.where(added_by_id: nil).count} issues. Tick the ones you own."
   rescue Longbox::Metron::RateLimited
     redirect_to new_import_path(q: params[:q]), alert: "Metron is busy right now. Try again in a minute."
   rescue Longbox::Metron::NotFound
