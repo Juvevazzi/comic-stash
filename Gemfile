@@ -66,7 +66,7 @@ gem "cssbundling-rails", "~> 1.4"
 
 gem "csv", "~> 3.3"
 
-# Our own library: run-gap maths and (from step 19) the Metron API client.
+# My own library: run-gap maths and the Metron API client.
 gem "longbox", path: "gems/longbox"
 
 gem "resend", "~> 1.22"

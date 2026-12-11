@@ -1,8 +1,6 @@
 require "test_helper"
 
-# Add comics: one comic, the three bulk forms and Undo, all saving to the
-# logged-in user's stash. The catalogue has Paper Moons Vol. 2 (#1-#5) and
-# Night Signal (#1); Ricardo collects Paper Moons.
+# Tests add comics - one comic, the three bulk forms and Undo, all saving to the logged-in user's stash.
 class AddComicsTest < ActionDispatch::IntegrationTest
   setup { sign_in_as users(:ricardo) }
 

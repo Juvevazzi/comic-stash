@@ -5,7 +5,6 @@ export default class extends Controller {
   connect() {
     this.sync();
   }
-  // This method synchronises the theme based on the user's preference stored in localStorage or the system preference
   toggle() {
     const root = document.documentElement;
     const next = root.dataset.bsTheme === "dark" ? "light" : "dark";

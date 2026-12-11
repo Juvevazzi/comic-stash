@@ -1,24 +1,18 @@
 require "csv"
 
-# Adds comics to one user's stash from what they type on Add comics: a
-# series name, an issue number and, if they have it, a barcode. A series or
-# issue the catalogue doesn't have yet is made on the spot, so you can add
-# any comic, imported from Metron or not.
-#
-#   AddComics.new(Current.user).add(series_name: "Paper Moons Vol. 2", number: "7")
-#   AddComics.new(Current.user).add_all(AddComics.range("Iron Tide", "1", "12"))
+# Adds comics to one user's stash from what they type on Add comics.
 class AddComics
   Row = Data.define(:series_name, :number, :barcode)
   Result = Data.define(:added, :problems)
 
   MAX_ROWS = 500
 
-  # The three bulk forms, turned into rows.
+  # The three bulk forms turned into rows.
   def self.range(series_name, from, to)
     (from.to_i..to.to_i).first(MAX_ROWS + 1).map { |number| Row.new(series_name, number.to_s, nil) }
   end
 
-  # "Iron Tide, 11, 76194134182501111" per line; blank lines are skipped.
+  # blank lines are skipped.
   def self.parse_lines(text)
     text.to_s.lines.map(&:strip).reject(&:empty?).map do |line|
       series_name, number, barcode = CSV.parse_line(line).map { |cell| cell.to_s.strip }
@@ -46,8 +40,7 @@ class AddComics
     @user.collect!(issue)
   end
 
-  # Many comics, all or nothing: one bad line and nothing is added, so a
-  # half-added CSV never needs tidying up.
+  # Many comics. All or nothing transaction.
   def add_all(rows)
     problems = check(rows)
     return Result.new(added: [], problems: problems) if problems.any?

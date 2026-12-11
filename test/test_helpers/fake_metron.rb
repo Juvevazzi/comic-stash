@@ -1,6 +1,4 @@
-# Stands in for Longbox::Metron::Client in the app's tests: it answers from
-# JSON files in test/fixtures/files/metron/, never from the network.
-# FakeMetron.new(error: SomeError.new) raises that error on every call instead.
+# Stands in for Longbox::Metron::Client in the app's tests.
 class FakeMetron
   attr_reader :calls
 

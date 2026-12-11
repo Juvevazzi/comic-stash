@@ -1,7 +1,4 @@
-<%# One series and its missing issues. Locals: group (a Stash::GapGroup: the
-    series, with its counts, and its missing issues), shown (the issues that
-    pass the search and switches), open, filtering. Desktop shows a table,
-    phones a list; both come from the same issues. %>
+<%# One series and its missing issues. %>
 <% series = group.series %>
 <% hunting = group.issues.count(&:hunting?) %>
 <details class="cs-gap-group" <%= "open" if open %> data-gaps-target="group">

@@ -1,5 +1,4 @@
-# Tick your issues: straight after an import, every issue in the series as a
-# tile. Ticked tiles become owned issues in your stash (CollectionItem).
+# Tick your issues: straight after an import, every issue in the series as a tile.
 class SeriesPicksController < ApplicationController
   before_action :set_series
 
@@ -12,10 +11,8 @@ class SeriesPicksController < ApplicationController
   # POST /series/:series_id/pick   (params: issue_ids[])
   def create
     ids = Array(params[:issue_ids]).map(&:to_i)
-    # Only issues of this series that you can see: ids from anywhere else are ignored
     issues = @series.issues.visible_to(Current.user).where(id: ids).to_a
 
-    # All or nothing, like bulk add
     CollectionItem.transaction do
       issues.each { |issue| Current.user.collect!(issue) }
     end
@@ -26,7 +23,6 @@ class SeriesPicksController < ApplicationController
 
   private
 
-  # The catalogue plus your own hand-added series; anything else is a 404
   def set_series
     @series = Series.visible_to(Current.user).find(params[:series_id])
   end

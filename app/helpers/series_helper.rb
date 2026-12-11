@@ -1,6 +1,5 @@
 module SeriesHelper
-  # Status pill style for a series status: the seeds' words and Metron's.
-  # Every pill also shows the word, so the colour is never the only signal.
+  # Status pill style for a series status.
   def series_status_class(status)
     {
       "Publishing" => "cs-status-owned", "Ongoing" => "cs-status-owned",

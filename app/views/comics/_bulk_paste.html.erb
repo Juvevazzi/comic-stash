@@ -1,5 +1,4 @@
-<%# Bulk tab 2: one comic per line, "series, issue, barcode". The
-    paste-preview controller checks each line as you type. %>
+<%# Bulk tab 2: one comic per line, "series, issue, barcode". The paste-preview controller checks each line as you type. %>
 <%= form_with scope: :bulk, url: bulk_comics_path, class: "row g-4", data: { controller: "paste-preview" } do |f| %>
   <%= f.hidden_field :source, value: "paste", id: nil %>
   <div class="col-md-6">

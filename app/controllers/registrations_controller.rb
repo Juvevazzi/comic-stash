@@ -1,4 +1,4 @@
-# Sign up (wireframe: Sign up). Creates the account, then logs straight in.
+# Sign up creates the account, then logs straight in.
 class RegistrationsController < ApplicationController
   layout "auth"
 
@@ -22,7 +22,6 @@ class RegistrationsController < ApplicationController
       start_new_session_for @user, remember: false
       redirect_to dashboard_path, notice: "Your stash is ready. Add your first comic to get going."
     else
-      # field => first message, for the field helpers in the form.
       @errors = @user.errors.messages.transform_values(&:first)
       render :new, status: :unprocessable_content
     end

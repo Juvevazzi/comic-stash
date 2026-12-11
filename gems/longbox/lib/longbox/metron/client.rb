@@ -53,8 +53,6 @@ module Longbox
         results
       end
 
-      # Only follow "next" links back to Metron itself, never somewhere else,
-      # because every request carries the username and password.
       def same_site!(uri)
         return uri if uri.host == URI(@base_url).host
 

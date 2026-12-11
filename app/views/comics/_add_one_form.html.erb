@@ -1,6 +1,4 @@
-<%# "Add one comic". Posts comic[series_name], comic[issue_number] and
-    comic[barcode] to ComicsController#create. The browser checks the rules
-    (required, pattern); the form-validation controller shows the messages. %>
+<%# "Add one comic". Posts comic[series_name], comic[issue_number] and comic[barcode] to ComicsController#create. The browser checks the rules (required, pattern); the form-validation controller shows the messages. %>
 <%= form_with scope: :comic, url: comics_path, class: "cs-panel cs-form-panel", novalidate: true,
               "aria-labelledby": "one-h",
               data: { controller: "form-validation",

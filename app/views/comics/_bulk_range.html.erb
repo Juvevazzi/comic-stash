@@ -1,5 +1,4 @@
-<%# Bulk tab 1: a run of issues, e.g. Hollow Crown #2–8, with a live preview
-    from the range-preview controller. %>
+<%# Bulk tab 1: a run of issues, e.g. Hollow Crown #2–8, with a live preview from the range-preview controller. %>
 <%= form_with scope: :bulk, url: bulk_comics_path, class: "row g-4", data: { controller: "range-preview" } do |f| %>
   <%= f.hidden_field :source, value: "range", id: nil %>
   <div class="col-md-6">

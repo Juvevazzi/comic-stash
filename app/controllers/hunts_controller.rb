@@ -1,6 +1,3 @@
-# The hunt list: POST /comics/:comic_id/hunt puts an issue on it, DELETE
-# takes it off. Both change only your own stash, and come back to the page
-# you were on.
 class HuntsController < ApplicationController
   before_action :set_issue
 

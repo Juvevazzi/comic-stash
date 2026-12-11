@@ -1,6 +1,3 @@
-# Your profile (wireframe: User profile). show = the page, update = the
-# Profile form, destroy = Delete account. Everything here is about the
-# logged-in user, Current.user, so there's no :id in the URL.
 class ProfilesController < ApplicationController
   CONFIRM_PHRASE = "delete my stash".freeze
 
@@ -48,7 +45,7 @@ class ProfilesController < ApplicationController
     details.delete(:password) if details[:password].blank?
 
     if details.key?(:password) || email_changing?(details)
-      details[:password_challenge] = details[:password_challenge].to_s # "" never matches
+      details[:password_challenge] = details[:password_challenge].to_s
     else
       details.delete(:password_challenge)
     end

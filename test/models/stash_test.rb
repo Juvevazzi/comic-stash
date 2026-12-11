@@ -1,8 +1,5 @@
 require "test_helper"
 
-# Ricardo's fixture stash: Paper Moons #1, #2 and #4 owned, #3 on the hunt
-# list, #5 out next month. Ada owns #1. Night Signal is in the catalogue,
-# but nobody collects it.
 class StashTest < ActiveSupport::TestCase
   setup { @stash = Stash.new(users(:ricardo)) }
 

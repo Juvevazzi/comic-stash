@@ -1,11 +1,8 @@
 require "test_helper"
 
-# Got it, Remove and the hunt list, from the fixtures: Ricardo owns Paper
-# Moons #1, #2 and #4 and is hunting #3; Ada owns #1. Every change lands in
-# the logged-in user's stash and nobody else's.
+# Tests Got it, Remove and the hunt list, from the fixtures
 class CollectingTest < ActionDispatch::IntegrationTest
-  include ActiveJob::TestHelper # View issue queues a Metron job; this keeps it in the test queue
-
+  include ActiveJob::TestHelper # View issue queues a Metron job
   setup { sign_in_as users(:ricardo) }
 
   test "got it moves an issue from the hunt list into your stash, with an Undo" do

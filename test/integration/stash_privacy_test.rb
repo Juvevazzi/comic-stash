@@ -1,21 +1,18 @@
 require "test_helper"
 require "csv"
 
-# One stash never leaks into another. Ada is logged in. The fixtures give
-# Ricardo Paper Moons #1, #2 and #4 plus a hunt for #3, and give Ada only #1.
-# Every test checks that Ada sees and changes her own stash and nothing of
-# Ricardo's: the rule from 23.2, written down as tests.
+# Tests one stash never leaks into another.
 class StashPrivacyTest < ActionDispatch::IntegrationTest
-  include ActiveJob::TestHelper # View issue queues a Metron job; this keeps it in the test queue
+  include ActiveJob::TestHelper
 
   setup { sign_in_as users(:ada) }
 
   test "Find the gaps shows Ada's gaps, not Ricardo's hunt list" do
     get gaps_path
-    assert_select "table.cs-gap-table tbody tr", 3 # Paper Moons #2, #3 and #4
+    assert_select "table.cs-gap-table tbody tr", 3
 
     get gaps_path(hunt: "1")
-    assert_select "table.cs-gap-table tbody tr", 0 # Ricardo hunts #3, Ada hunts nothing
+    assert_select "table.cs-gap-table tbody tr", 0
   end
 
   test "View issue shows Ada's copy, not Ricardo's" do
@@ -32,9 +29,9 @@ class StashPrivacyTest < ActionDispatch::IntegrationTest
 
   test "Remove, Undo and taking off the hunt list never touch Ricardo's rows" do
     assert_no_difference -> { users(:ricardo).collection_items.count } do
-      patch comic_path(issues(:paper_moons_2)), params: { comic: { owned: "false" } } # Remove
-      delete comic_path(issues(:paper_moons_4)) # Undo
-      delete comic_hunt_path(issues(:paper_moons_3)) # Take off the hunt list
+      patch comic_path(issues(:paper_moons_2)), params: { comic: { owned: "false" } }
+      delete comic_path(issues(:paper_moons_4))
+      delete comic_hunt_path(issues(:paper_moons_3))
     end
   end
 

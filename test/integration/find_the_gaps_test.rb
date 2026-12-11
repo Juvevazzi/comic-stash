@@ -1,8 +1,6 @@
 require "test_helper"
 
-# Find the gaps. Ricardo is missing Paper Moons #3 (fixtures, on his hunt
-# list) and, from setup, Iron Tide #3, #11 (hunting) and #12 (out last
-# month, so it's a new release): 4 issues across 2 series.
+# Tests find the gaps page, which shows every series with missing issues, the closest-to-complete first, and the first two open. It also tests the search, the switches to hunt list and new releases, and the sort by most missing.
 class FindTheGapsTest < ActionDispatch::IntegrationTest
   setup do
     sign_in_as users(:ricardo)

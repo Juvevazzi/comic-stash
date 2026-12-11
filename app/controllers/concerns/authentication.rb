@@ -1,6 +1,3 @@
-# The login wall, from the Rails 8 authentication generator. Included in
-# ApplicationController, so every page needs a logged-in user unless its
-# controller says allow_unauthenticated_access.
 module Authentication
   extend ActiveSupport::Concern
 
@@ -42,7 +39,7 @@ module Authentication
       session
     end
 
-    # Not logged in: remember where they were going, then ask them to log in.
+    # Not logged in
     def request_authentication
       session[:return_to_after_authenticating] = request.url
       redirect_to login_path
@@ -52,8 +49,6 @@ module Authentication
       session.delete(:return_to_after_authenticating) || dashboard_url
     end
 
-    # remember: true is "Keep me logged in": a cookie that lasts as long as a
-    # session may (Session::MAX_AGE, one year). Otherwise it ends when the browser closes.
     def start_new_session_for(user, remember: false)
       Session.expired.delete_all
       user.sessions.create!(user_agent: request.user_agent, ip_address: request.remote_ip).tap do |session|

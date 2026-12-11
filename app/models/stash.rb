@@ -1,11 +1,4 @@
-# One user's stash, seen against the shared catalogue. Every reading page asks
-# it the same few questions: which series do I collect, how complete are they,
-# which issues am I missing, and what's new? The database does the counting;
-# the Longbox gem does the run maths (gaps, streaks, closest to complete).
-#
-#   stash = Stash.new(Current.user)
-#   stash.series.where("missing_count > 0")   # your series with gaps
-#   stash.stats.comic_count                   # how many comics you own
+# One user's stash, seen against the shared catalogue.
 class Stash
   STATUSES = %w[owned missing hunting].freeze
 
@@ -21,32 +14,24 @@ class Stash
     @today = today
   end
 
-  # Every series with at least one issue in your stash. Each one comes with
-  # numbers the database works out for it:
-  #   publisher_name, released_count (issues out so far), missing_count
-  #   (released issues you don't own), hunting_count and added_at (when you
-  #   last added one of its issues).
-  # It's wrapped as a subquery, so pages can filter and sort on those numbers.
+  # Every series with at least one issue in the stash.
   def series
     Series.from(series_with_counts, :series)
   end
 
-  # Every issue of your series that's out, or already in your stash, with
-  # stash_status ("owned", "hunting" or "missing"), plus series_name,
-  # series_sort_name and publisher_name to sort and filter by.
+  # Every issue of the series that's out, or already in the stash.
   def issues
     released_or_mine = issues_with_status
       .where("COALESCE(issues.store_date, issues.cover_date) <= ? OR mine.id IS NOT NULL", today)
     Issue.from(released_or_mine, :issues)
   end
 
-  # Released issues you don't own, hunted or not: what Find the gaps lists.
+  # Released issues not owned, hunted or not. What Find the gaps lists.
   def missing_issues
     issues.where("stash_status <> 'owned'").merge(Issue.released(today))
   end
 
-  # Issues of your series you don't own yet that came out in the last month
-  # or are due in the next two, newest first: "New in your series".
+  # Issues of the series not owned yet that came out in the last month.
   def releases(limit: 3)
     window = issues_with_status
       .where("COALESCE(issues.store_date, issues.cover_date) BETWEEN ? AND ?", today - 1.month, today + 2.months)
@@ -55,8 +40,7 @@ class Stash
          .order(Arel.sql("COALESCE(store_date, cover_date) DESC"), :id).limit(limit)
   end
 
-  # A Longbox::Run for every series you collect, keyed by series. Three
-  # queries in all, however many series you have.
+  # A Longbox::Run for every series collected, keyed by series.
   def runs
     @runs ||= begin
       collected = user.collected_series.with_cover.to_a
@@ -68,14 +52,14 @@ class Stash
     end
   end
 
-  # The runs you're closest to finishing, picked by Longbox::Run.closest.
+  # The runs closest to finishing, picked by Longbox::Run.closest.
   def closest_runs(limit: 3)
     Longbox::Run.closest(runs.values, limit: limit).map do |run|
       ClosestRun.new(series: runs.key(run), run: run)
     end
   end
 
-  # The headline numbers for the dashboard and your profile.
+  # The headline numbers for the dashboard and profile.
   def stats
     @stats ||= begin
       streak_series, streak_run = runs.max_by { |_series, run| run.streak }
@@ -93,8 +77,7 @@ class Stash
     end
   end
 
-  # Find the gaps: one group per series with missing issues, each group's
-  # issues in number order. Two queries.
+  # Find the gaps: one group per series with missing issues, each group's issues in number order. Two queries.
   def gap_groups
     missing = missing_issues.order(:sort_number, :number).to_a
     counted = series.where(id: missing.map(&:series_id).uniq).index_by(&:id)
@@ -122,8 +105,7 @@ class Stash
           SQL
   end
 
-  # Issues of your series with your collection item joined on as "mine"
-  # (LEFT JOIN, so issues you don't have come back too, with mine.* empty).
+  # Issue rows with the stash status, for the series in the stash. One query.
   def issues_with_status
     Issue.joins(:series)
          .joins("LEFT JOIN publishers ON publishers.id = series.publisher_id")
@@ -135,14 +117,13 @@ class Stash
                  sql("CASE mine.status WHEN :owned THEN 'owned' WHEN :hunting THEN 'hunting' ELSE 'missing' END AS stash_status"))
   end
 
-  # Fills in :today, :user, :owned and :hunting, quoted safely.
+  # Fills in :today, :user, :owned and :hunting, quoted.
   def sql(fragment)
     ActiveRecord::Base.sanitize_sql_array([ fragment, { today: today, user: user.id,
                                                         owned: CollectionItem.statuses[:owned],
                                                         hunting: CollectionItem.statuses[:hunting] } ])
   end
 
-  # { series_id => ["1", "2", ...] } from (series_id, number) pairs.
   def numbers_by_series(issues)
     issues.pluck(:series_id, :number).group_by(&:first).transform_values { |pairs| pairs.map(&:last) }
   end
