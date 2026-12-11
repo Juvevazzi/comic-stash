@@ -1,6 +1,4 @@
-<%# Find the gaps (wireframes: Find the gaps - Desktop / Mobile). Every missing
-    issue, grouped by series. Each series is a <details> that opens and closes
-    without JavaScript; Expand all / Collapse all is the gaps Stimulus controller. %>
+<%# Find the gaps (Desktop / Mobile). %>
 <%= render "shared/page_header", title: "Find the gaps",
            lead: "#{pluralize(@total_missing, "issue")} missing across #{pluralize(@series_count, "series")}. Tick them off as you find them.",
            breadcrumbs: [ [ "Dashboard", dashboard_path ] ] %>

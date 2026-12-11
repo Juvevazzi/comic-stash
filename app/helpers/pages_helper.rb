@@ -1,7 +1,5 @@
 module PagesHelper
-  # One numbered section of a legal page. Its number and heading come from
-  # the page's contents list, so the list and the sections can't disagree.
-  #   <%= legal_section(contents, "data") do %> ... <% end %>
+  # One numbered section of a legal page. Its number and heading come from the page's contents list.
   def legal_section(contents, id, &block)
     number = contents.index { |key, _heading| key == id } + 1
     heading = contents.to_h.fetch(id)

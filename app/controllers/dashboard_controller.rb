@@ -1,5 +1,4 @@
-# Your dashboard (wireframe: User dashboard). Every number and list comes
-# from your stash: Stash for the counts and runs, plus your newest items.
+# Dashboard. The dashboard shows you your stats, your closest runs, your releases, and your recent series and comics.
 class DashboardController < ApplicationController
   def show
     stash = Stash.new(Current.user)

@@ -1,7 +1,6 @@
 require "test_helper"
 
-# Import from Metron, against FakeMetron: searching lists Glasshouse (501)
-# and Paper Moons (2001, already in the catalogue as a fixture).
+# Tests import from Metron, against Fake Metron
 class ImportsTest < ActionDispatch::IntegrationTest
   include ActiveJob::TestHelper
 

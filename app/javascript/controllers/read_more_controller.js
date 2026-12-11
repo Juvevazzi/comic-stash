@@ -1,8 +1,6 @@
 import { Controller } from "@hotwired/stimulus";
 
-// "Read more" for a long description on phones. Without JavaScript the text
-// shows in full. With it, the text is cut to four lines, and the button only
-// appears when there is more to read.
+// "Read more" for a long description on phones.
 export default class extends Controller {
   static targets = ["text", "button"];
 

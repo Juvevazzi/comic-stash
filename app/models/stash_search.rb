@@ -1,6 +1,4 @@
-# Searches for one term in three places: your series, your issues, and the
-# catalogue series you don't collect yet. All three are database queries
-# using ILIKE, so capitals don't matter.
+# Searches for one term in three places: your series, your issues, and the catalogue series
 class StashSearch
   attr_reader :term
 
@@ -15,9 +13,6 @@ class StashSearch
     @series ||= blank? ? [] : @stash.series.where("series.name ILIKE ?", like).order(:sort_name).to_a
   end
 
-  # Your issues whose series, title or creators contain the term, whose
-  # number is the term ("12" or "#12"), or that match "series #number"
-  # ("paper moons #3"). statuses narrows them to owned, missing or hunting.
   def issues(statuses = [])
     return [] if blank?
 
@@ -30,13 +25,12 @@ class StashSearch
     rows.order(:series_sort_name, :sort_number, :number).to_a
   end
 
-  # Catalogue series (imported from Metron) that aren't in your stash yet.
+  # Catalogue series (imported from Metron) that aren't in the stash yet.
   def catalogue
     @catalogue ||= blank? ? [] : Series.catalogue.with_cover.where.not(id: @stash.series.select(:id)).where("name ILIKE ?", like)
   end
 
   private
 
-  # "%night%", with any % or _ the user typed escaped.
   def like = "%#{ActiveRecord::Base.sanitize_sql_like(term)}%"
 end

@@ -1,7 +1,6 @@
 require "test_helper"
 
-# Tick your issues, against the Paper Moons fixtures: Ricardo owns #1, #2, #4
-# and hunts #3; Ada owns #1; #5 isn't out yet.
+# Tests Tick your issues page, the ticked issues are added to your stash as owned, and issues from other series are ignored.
 class SeriesPicksTest < ActionDispatch::IntegrationTest
   test "issues you own are ticked and locked, and unreleased ones are locked" do
     sign_in_as users(:ricardo)

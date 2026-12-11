@@ -1,10 +1,8 @@
 require "test_helper"
 
-# Real covers from Metron. Paper Moons #1 gets a cover in setup; the other
-# fixture issues have none, so they keep the halftone placeholder.
+# Tests real covers from Metron.
 class CoversTest < ActionDispatch::IntegrationTest
-  include ActiveJob::TestHelper # View issue queues a Metron job; this keeps it in the test queue
-
+  include ActiveJob::TestHelper
   COVER = "https://static.metron.cloud/media/issue/pm1.jpg".freeze
 
   setup do

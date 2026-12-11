@@ -1,8 +1,6 @@
 require "test_helper"
 
-# Search results. For "night": 1 of your series (Night Watch, from setup),
-# its 7 issues (6 owned, #7 on the hunt list) and 1 catalogue series nobody
-# collects yet (the Night Signal fixture): 9 results.
+# Tests search results page, the All tab, the individual tabs, status chips, and the search term escaping.
 class SearchTest < ActionDispatch::IntegrationTest
   setup do
     sign_in_as users(:ricardo)

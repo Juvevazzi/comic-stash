@@ -1,10 +1,4 @@
-<%# Breadcrumb + caption box + page title for every app page.
-    Locals: title (h1 and tab title), caption (optional yellow box),
-            lead (optional sentence), breadcrumbs (optional [label, path] pairs),
-            action (optional button or link shown on the right, e.g. Add comics).
-    Example: render "shared/page_header", title: "Your series",
-                    breadcrumbs: [["Dashboard", dashboard_path]]
-%>
+<%# Breadcrumb + caption box + page title for every app page. %>
 <% content_for :title, title %>
 <% breadcrumbs = local_assigns.fetch(:breadcrumbs, []) %>
 <div class="cs-page-header">

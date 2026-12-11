@@ -1,9 +1,6 @@
 import { Controller } from "@hotwired/stimulus";
 
-// Live preview for the "Paste a list" bulk tab. Each line is
-// "series, issue, barcode" (barcode optional). Lines with a problem are
-// flagged, and the button stays off until every line is ready, because the
-// server adds all or nothing (AddComics#add_all). It checks them again.
+// Live preview for the "Paste a list" bulk tab.
 export default class extends Controller {
   static targets = ["input", "rows", "summary", "note", "submit", "label"];
 
@@ -31,7 +28,6 @@ export default class extends Controller {
     this.submitTarget.disabled = rows.length === 0 || problems > 0;
   }
 
-  // "Iron Tide, #11, 761..." -> { series, issue, barcode, problem }
   parse(line) {
     const [series = "", rawIssue = "", barcode = ""] = line
       .split(",")
@@ -64,7 +60,7 @@ export default class extends Controller {
     return td;
   }
 
-  // Status pill: always an icon and words, never colour alone.
+  // Status pill
   status(problem) {
     const pill = document.createElement("span");
     pill.className = `cs-status ${problem ? "cs-status-problem" : "cs-status-owned"}`;

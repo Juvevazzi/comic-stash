@@ -1,7 +1,4 @@
-<%# "Your copy": whether you own this issue and what you can do about it.
-    Both forms PATCH the comic's owned flag (ComicsController#update).
-    Locals: issue, item (your CollectionItem for it, or nil),
-            previous_issue and next_issue (for the note under Missing). %>
+<%# "Your copy": whether you own this issue and what you can do about it. Both forms PATCH the comic's owned flag (ComicsController#update).%>
 <section class="cs-panel cs-your-copy" aria-label="Your copy">
   <% if item&.owned? %>
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">

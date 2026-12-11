@@ -5,8 +5,6 @@
 # docker build -t comic_stash .
 # docker run -d -p 80:80 -e RAILS_MASTER_KEY=<value from config/master.key> --name comic_stash comic_stash
 
-# For a containerized dev environment, see Dev Containers: https://guides.rubyonrails.org/getting_started_with_devcontainer.html
-
 # Make sure RUBY_VERSION matches the Ruby version in .ruby-version
 ARG RUBY_VERSION=4.0.10
 FROM docker.io/library/ruby:$RUBY_VERSION-slim AS base
@@ -69,9 +67,6 @@ RUN bundle exec bootsnap precompile -j 1 app/ lib/
 # Precompiling assets for production without requiring secret RAILS_MASTER_KEY
 RUN SECRET_KEY_BASE_DUMMY=1 ./bin/rails assets:precompile && \
     rm -rf node_modules
-
-
-
 
 # Final stage for app image
 FROM base

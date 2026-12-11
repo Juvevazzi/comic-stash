@@ -21,7 +21,6 @@ class PagesController < ApplicationController
     [ "account", "How do I delete my account?", "On your profile, go to Account and choose Delete account. This permanently removes your account and your whole stash, so export it first if you want a copy." ]
   ].freeze
 
-  # GET /help?q=export&topic=account
   def help
     @q = params[:q].to_s.strip
     @topic = HELP_TOPICS.key?(params[:topic]) ? params[:topic] : nil

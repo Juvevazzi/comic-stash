@@ -1,7 +1,6 @@
 require "test_helper"
 
-# View issue, from the fixtures: Ricardo owns Paper Moons #1 (which has its
-# Metron details), #2 and #4, and is hunting #3.
+# Tests view issue and its details, the previous and next links, and the Got it button.
 class ViewIssueTest < ActionDispatch::IntegrationTest
   include ActiveJob::TestHelper
 

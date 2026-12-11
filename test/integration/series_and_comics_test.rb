@@ -1,8 +1,6 @@
 require "test_helper"
 
-# View series and View comics: filters, sort and paging come from the URL
-# and run in the database. Ricardo collects Paper Moons (fixtures) plus
-# the series made in setup: 9 series, so the series table has 2 pages.
+# Tests view series and View comics on a series row, the series table's filters and sort, the comics table's filters and sort, and the empty state.
 class SeriesAndComicsTest < ActionDispatch::IntegrationTest
   setup do
     sign_in_as users(:ricardo)

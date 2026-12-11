@@ -1,6 +1,6 @@
 class Session < ApplicationRecord
-  IDLE_TIMEOUT = 30.days # unused this long: logged out
-  MAX_AGE = 1.year       # however active, log in again after this
+  IDLE_TIMEOUT = 30.days
+  MAX_AGE = 1.year
 
   belongs_to :user
 
@@ -8,7 +8,7 @@ class Session < ApplicationRecord
 
   def expired? = last_active_at < IDLE_TIMEOUT.ago || created_at < MAX_AGE.ago
 
-  # At most one write an hour per session, not one per page view.
+  # At most one write an hour per session.
   def record_activity!
     update_column(:last_active_at, Time.current) if last_active_at < 1.hour.ago
   end

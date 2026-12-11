@@ -1,7 +1,6 @@
 import { Controller } from "@hotwired/stimulus";
 
-// Live preview for the "Issue range" bulk tab: a tile per issue (the first
-// 16), a one-line summary, and a submit button that says how many it adds.
+// Live preview for the "Issue range" bulk tab
 export default class extends Controller {
   static targets = [
     "series",
@@ -48,8 +47,7 @@ export default class extends Controller {
     this.submitTarget.disabled = count === 0;
   }
 
-  // Builds the <li> tiles with textContent, never innerHTML, so typed text
-  // can't inject markup.
+  // Builds the <li> tiles with textContent so pasted text stays text.
   tiles(from, count) {
     return Array.from({ length: count }, (_, i) => {
       const item = document.createElement("li");

@@ -1,7 +1,6 @@
 import { Controller } from "@hotwired/stimulus";
 
-// Keeps a dangerous button disabled until a phrase is typed exactly, as in
-// "Type delete my stash to confirm". The server checks the phrase too.
+// Keeps a dangerous button disabled until a phrase is typed exactly, as in "Type delete my stash to confirm". The server checks the phrase too.
 export default class extends Controller {
   static targets = ["input", "button"];
   static values = { phrase: String };

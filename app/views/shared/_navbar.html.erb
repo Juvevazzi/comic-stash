@@ -1,5 +1,4 @@
-<%# Top bar on signed-in pages. Desktop: wordmark, main nav, search, theme,
-    avatar. Phones: the main nav moves to shared/_bottom_nav. %>
+<%# Top bar on signed-in pages. %>
 <header class="navbar navbar-expand-lg cs-navbar sticky-top">
   <div class="container-xl gap-3">
     <%= link_to "Comic Stash", dashboard_path, class: "navbar-brand cs-wordmark" %>
@@ -15,8 +14,7 @@
     </nav>
 
     <div class="d-flex align-items-center gap-2 ms-auto">
-      <%# A real GET form, so search works without JavaScript.
-          The "/" shortcut comes from the search-hotkey Stimulus controller. %>
+
       <%= form_with url: search_path, method: :get, class: "cs-nav-search d-none d-lg-block", role: "search",
                     data: { controller: "search-hotkey" } do |f| %>
         <%= f.label :q, "Search your stash", class: "visually-hidden" %>
@@ -34,7 +32,6 @@
 
       <%= render "shared/theme_toggle" %>
 
-      <%# Initials are hard-coded until there is a current user. %>
       <%= link_to Current.user.initials, profile_path, class: "cs-avatar", "aria-label": "Your profile" %>
     </div>
   </div>

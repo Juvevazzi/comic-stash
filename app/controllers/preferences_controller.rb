@@ -1,5 +1,4 @@
-# Preferences and notifications on your profile. Each switch saves as soon
-# as it changes (auto-submit), then comes back to its section.
+# Preferences and notifications on your profile. Each switch saves as soon as it changes, auto-submit.
 class PreferencesController < ApplicationController
   def update
     if Current.user.update(preferences_params)

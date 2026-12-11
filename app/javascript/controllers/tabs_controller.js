@@ -1,8 +1,6 @@
 import { Controller } from "@hotwired/stimulus";
 
-// Accessible tabs (the WAI-ARIA tabs pattern). Click a tab, or use the
-// Left/Right arrow keys and Home/End, to show its panel. Tabs and panels are
-// paired by position, so the first tab shows the first panel.
+// Accessible tabs
 export default class extends Controller {
   static targets = ["tab", "panel"];
 

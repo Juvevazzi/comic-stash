@@ -13,7 +13,6 @@ export default class extends Controller {
     document.removeEventListener("keydown", this.onKey);
   }
 
-  // Checks if the pressed key is "/" and if the user is not currently typing. If both conditions are met, it prevents the default action and focuses on the search input field.
   onKey(event) {
     if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey)
       return;

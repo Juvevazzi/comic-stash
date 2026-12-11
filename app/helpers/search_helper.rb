@@ -5,7 +5,7 @@ module SearchHelper
     "hunting" => [ "cs-status-hunting", "bookmark-fill", "Hunting" ]
   }.freeze
 
-  # Status pill for an issue: icon and word, never colour alone.
+  # Status pill for an issue: icon and word.
   def status_pill(status)
     css, icon_name, label = STATUS_PILLS.fetch(status)
     tag.span(class: "cs-status #{css}") { safe_join([ icon(icon_name), label ]) }

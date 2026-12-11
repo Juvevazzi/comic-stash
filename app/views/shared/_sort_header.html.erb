@@ -1,8 +1,4 @@
-<%# A sortable column heading. Clicking sorts by this column; clicking again
-    flips the direction. The link keeps the current filters. aria-sort tells
-    screen readers which column the table is sorted by, and which way.
-    Locals: label, key, sort, direction, link_params (the filters to keep),
-            align (optional: "end" for number columns). %>
+<%# A sortable column heading. %>
 <% active = sort == key %>
 <% next_direction = active && direction == "asc" ? "desc" : "asc" %>
 <th scope="col" aria-sort="<%= active ? "#{direction}ending" : "none" %>"

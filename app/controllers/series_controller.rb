@@ -1,13 +1,9 @@
-# Your series (wireframe: View series). Filters, sort and page all travel in
-# the URL, so any view of the table can be bookmarked, shared or reloaded,
-# and it works without JavaScript. The database does the filtering, sorting
-# and paging (TableQuery), on Stash#series and the counts it works out.
 class SeriesController < ApplicationController
   include TableQuery
 
   PER_PAGE = 8
 
-  # Filter name in the URL => how it narrows the query.
+  # Filter name in the URL.
   FILTERS = {
     name: ->(rows, value) { rows.where("series.name ILIKE ?", TableQuery.contains(value)) },
     began: ->(rows, value) { rows.where(year_began: value) },
@@ -19,7 +15,7 @@ class SeriesController < ApplicationController
     missing: ->(rows, value) { rows.where(value == "gaps" ? "missing_count > 0" : "missing_count = 0") }
   }.freeze
 
-  # Sort name in the URL => the column to ORDER BY.
+  # Sort name in the URL.
   SORTS = {
     "name" => "sort_name", "began" => "year_began",
     "ended" => "year_end", # still running (NULL) sorts after every end year
