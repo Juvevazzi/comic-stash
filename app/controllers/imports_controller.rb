@@ -1,5 +1,4 @@
-# Import from Metron. new searches Metron for a series while you wait (one
-# request); create imports the series while you wait, a few seconds.
+# Import from Metron. new searches Metron for a series, create imports the series.
 class ImportsController < ApplicationController
   rate_limit to: 10, within: 1.minute, only: :new, by: -> { Current.user.id },
            with: -> { redirect_to new_import_path, alert: "Too many searches. Wait a minute and try again." }
@@ -15,7 +14,7 @@ class ImportsController < ApplicationController
     @imported = Series.where(metron_id: @results.pluck("id")).index_by(&:metron_id)
   rescue Longbox::Metron::Error
     @results = []
-    # Shown by imports/_results inside the frame, so it appears in the dialog too
+    # Shown by imports/_results inside the frame, so the user can try again without losing their search term.
     @error = "Metron isn't answering right now. Try again in a minute."
   end
 

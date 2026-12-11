@@ -1,17 +1,14 @@
-# Copies a series and its issues from Metron into the catalogue, using the
-# Longbox client from step 19. Safe to run again: rows are matched on
-# metron_id, so a second import updates them instead of making copies.
+# Copies a series and its issues from Metron into the catalogue, using the Longbox client.
 class MetronImport
   class << self
     attr_writer :client, :interactive_client
 
-    # The real client, built from the API token in credentials (step 19).
-    # Tests set MetronImport.client to a fake instead.
+    # The real client, built from the API token in credentials. Tests set MetronImport.client to a fake instead.
     def client
       @client ||= Longbox::Metron::Client.new(token: Rails.application.credentials.dig(:metron, :api_token))
     end
 
-    # For page views: give up after a few seconds rather than hold the page.
+    # For page views short timeouts
     def interactive_client
       @interactive_client ||= Longbox::Metron::Client.new(
         token: Rails.application.credentials.dig(:metron, :api_token),
@@ -24,9 +21,7 @@ class MetronImport
     @client = client
   end
 
-  # One series and every issue in it: two requests, or a few more for a
-  # long series (100 issues a page). Both requests happen before anything is
-  # saved, so a Metron error leaves the catalogue as it was.
+  # One series and every issue in it.
   def import_series(metron_id)
     data = @client.series(metron_id)
     rows = @client.series_issues(metron_id)
@@ -39,9 +34,7 @@ class MetronImport
     end
   end
 
-  # What only the single-issue endpoint has: credits, characters, the
-  # description and price. One request per issue, so it's fetched when an
-  # issue is first looked at rather than for a whole series at once.
+  # Single issue, filling in credits, description and price from Metron.
   def import_issue_details(issue)
     data = @client.issue(issue.metron_id)
     issue.update!(
@@ -94,7 +87,7 @@ class MetronImport
     adopt_private_copies(issue)
   end
 
-  # Move everyone's hand-added copy of this issue onto the real one, then delete the copies.
+  # Move all hand-added copy of an issue onto the real one, then delete the copies.
   def adopt_private_copies(issue)
     copies = issue.series.issues.where(number: issue.number).where.not(added_by_id: nil)
     copies.find_each do |copy|

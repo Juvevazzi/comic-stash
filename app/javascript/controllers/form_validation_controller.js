@@ -1,8 +1,6 @@
 import { Controller } from "@hotwired/stimulus";
 
-// Shows Bootstrap's inline error messages using the browser's own checks
-// (required, pattern, type). The form needs novalidate so the browser's
-// pop-up bubbles don't appear as well. The server must still check again.
+// Shows Bootstrap's inline error messages using the browser's own checks (required, pattern, type).
 export default class extends Controller {
   submit(event) {
     if (!this.element.checkValidity()) {

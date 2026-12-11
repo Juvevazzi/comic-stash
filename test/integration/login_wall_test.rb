@@ -1,7 +1,6 @@
 require "test_helper"
 
-# Every page and every button that reads or changes a stash needs a
-# logged-in user, and a session ended by Log out can't be used again.
+# Tests every page and every button that reads or changes a stash needs a logged-in user, and a session ended by Log out can't be used again.
 class LoginWallTest < ActionDispatch::IntegrationTest
   include ActiveJob::TestHelper
 

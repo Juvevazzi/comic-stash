@@ -1,7 +1,6 @@
 require "test_helper"
 
-# Accounts from the outside: the login wall, sign up, log in, keep me
-# logged in, log out and the password reset email.
+# Test the login wall, sign up, log in, keep me logged in, log out and the password reset email.
 class AuthenticationTest < ActionDispatch::IntegrationTest
   test "app pages ask you to log in, then take you where you were going" do
     get gaps_path

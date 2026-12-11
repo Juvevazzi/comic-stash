@@ -1,5 +1,5 @@
 module ComicsHelper
-  # Two letters for a character chip: "The Operator" -> "TO".
+  # Two letters for a character chip.
   def initials(name)
     name.split.map { |word| word[0] }.join.first(2).upcase
   end

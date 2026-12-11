@@ -84,12 +84,7 @@ test:
 # for a full overview on how database connection configuration can be specified.
 #
 production:
-  # Neon PostgreSQL, added through the Vercel Marketplace (25.6). Vercel puts
-  # the connection details in environment variables. Rails uses DATABASE_URL
-  # for the primary database on its own; that goes through Neon's connection
-  # pooler, which can't keep prepared statements or the lock Rails takes while
-  # migrating (both belong to one connection), so those are switched off.
-  # The other three databases connect directly, with the PG* variables.
+  # Neon PostgreSQL, added through the Vercel Marketplace.
   primary: &primary_production
     <<: *default
     host: <%= ENV["PGHOST_UNPOOLED"] %>
@@ -99,8 +94,7 @@ production:
     sslmode: require
     prepared_statements: false
     advisory_locks: false
-  # Solid Cache, Solid Queue and Solid Cable each get their own database on
-  # the same Neon server, as Rails 8 sets them up. You create them in 25.7.
+  # Solid Cache, Solid Queue and Solid Cable each get their own database on the same Neon server.
   cache:
     <<: *primary_production
     database: comic_stash_cache

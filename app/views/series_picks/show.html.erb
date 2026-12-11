@@ -1,6 +1,4 @@
-<%# Tick your issues: every issue in the series as
-    a tile. Each tile is a checkbox (btn-check) and its label. Issues you own
-    are ticked and locked; issues not out yet are locked too. %>
+<%# Tick your issues: every issue in the series as a tile. %>
 <%= render "shared/page_header", title: "Tick your issues",
            lead: "#{@series.display_name} · #{@series.years} · #{pluralize(@issues.size, "issue")}. Tap the ones you own.",
            breadcrumbs: [ [ "Dashboard", dashboard_path ], [ "Add comics", new_comic_path ] ] %>

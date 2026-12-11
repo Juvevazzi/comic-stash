@@ -1,7 +1,4 @@
-<%# Above a filtered list: how many rows match, how many filters are on,
-    and a link that clears them.
-    Locals: shown, total, noun ("series", "comics"), filters (the active ones),
-            clear_path, id (for aria-labelledby). %>
+<%# A toolbar above a filtered list %>
 <div class="cs-table-toolbar">
   <span id="<%= id %>" class="fw-bold" role="status">
     <%= shown == total ? "Showing #{total} #{noun}" : "Showing #{shown} of #{total} #{noun}" %>

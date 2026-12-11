@@ -1,8 +1,3 @@
-# Find the gaps (wireframe: Find the gaps). Every missing issue, grouped by
-# series, from Stash#gap_groups. Search, the two switches and the sort
-# travel in the URL like the table pages, so a filtered view can be
-# bookmarked or shared. Your gaps are a short list, so the search and
-# switches narrow it in Ruby once it's loaded.
 class GapsController < ApplicationController
   # Sort name in the URL => the value to sort the series by.
   SORTS = {

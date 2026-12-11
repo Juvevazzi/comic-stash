@@ -59,7 +59,7 @@ Rails.application.configure do
   config.action_mailer.raise_delivery_errors = true
 
   # Set host to be used by links generated in mailer templates.
-  # The live address, set as APP_HOST on Vercel (25.8), for links in emails.
+  # The live address, set as APP_HOST on Vercel, for links in emails.
   config.action_mailer.default_url_options = { host: ENV.fetch("APP_HOST", "example.com"), protocol: "https" }
 
   # Enable locale fallbacks for I18n (makes lookups for any locale fall back to

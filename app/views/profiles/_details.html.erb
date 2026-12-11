@@ -29,7 +29,7 @@
         <%= field_error(:email_address) %>
       </div>
 
-      <%# ← MOVED: Current password now sits here, under Email, always visible %>
+      <%# Password sits here, under Email, always visible %>
       <div class="col-md-6">
         <%= f.label :password_challenge, "Current password", class: "form-label fw-bold" %>
         <%= f.password_field :password_challenge, autocomplete: "current-password",
@@ -40,13 +40,13 @@
       </div>
     </div>
 
-    <%# The block now opens on a password error only; the challenge error shows above. %>
+    <%# The block opens on a password error only. %>
     <details class="cs-disclosure mt-3" <%= "open" if @errors.key?(:password) %>>
       <summary>
         <span>Change password <span class="fw-normal text-body-secondary">· last changed <%= time_ago_in_words(@account.password_changed_at || @account.created_at) %> ago</span></span>
       </summary>
       <div class="row g-3 p-3">
-        <%# ← REMOVED: the Current password column that used to be here (old lines 38–43) %>
+        <%# Password column %>
         <div class="col-md-6">
           <%= f.label :password, "New password", class: "form-label fw-bold" %>
           <%= f.password_field :password, autocomplete: "new-password",

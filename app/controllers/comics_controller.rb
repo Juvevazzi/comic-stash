@@ -1,7 +1,3 @@
-# Comics. index = View comics, show = View issue, new = Add comics. A "comic"
-# here is an issue from the catalogue, so /comics/:id is the issue's id.
-# index filters, sorts and pages Stash#issues in the database (TableQuery).
-# create, bulk, update and destroy save to your own stash (Current.user).
 class ComicsController < ApplicationController
   include TableQuery
 
@@ -74,9 +70,7 @@ class ComicsController < ApplicationController
                 alert: "Nothing was added: #{error.record.errors.full_messages.to_sentence}."
   end
 
-  # "Got it" and "Remove from collection" (View issue, Find the gaps, Search,
-  # the dashboard). Both change one thing, whether you own this issue, so they
-  # share the RESTful update action, and come back to the page you were on.
+  # "Got it" and "Remove from collection" (View issue, Find the gaps, Search, the dashboard).
   def update
     issue = Issue.visible_to(Current.user).find(params[:id])
     if params.expect(comic: [ :owned ])[:owned] == "true"
@@ -90,7 +84,7 @@ class ComicsController < ApplicationController
     redirect_back_or_to comic_path(issue), notice: notice
   end
 
-  # "Add in bulk": an issue range, a pasted list or a CSV file. All or nothing.
+  # "Add in bulk": an issue range, a pasted list or a CSV file.
   def bulk
     bulk = params.expect(bulk: [ :source, :series_name, :from, :to, :list, :file ])
     rows = case bulk[:source]

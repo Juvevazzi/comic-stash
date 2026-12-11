@@ -1,11 +1,4 @@
-<%# One filter control for a list, with its label.
-    In the desktop table's filter row, compact: true hides the label visually
-    (screen readers still read it). On phones the label shows above the field.
-    The field joins its filter form through the form attribute, so it can sit
-    in a table cell outside the <form> element.
-    Locals: form (the filter form's id), name, label, value,
-            options (makes it a dropdown; leave out for a text box),
-            placeholder, type ("search" or "number"), compact. %>
+<%# One filter control for a list %>
 <% field_id = "#{form}-#{name}" %>
 <% compact = local_assigns.fetch(:compact, false) %>
 <%= label_tag field_id, label, class: compact ? "visually-hidden" : "form-label small fw-bold" %>

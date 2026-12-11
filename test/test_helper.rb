@@ -16,9 +16,7 @@ module ActiveSupport
     # add_series, for tests that need a bigger stash than the fixtures.
     include StashTestHelper
 
-    # No test ever talks to the real Metron. Opening an issue page now fetches
-    # its details, so every test gets the fake by default; a test that needs a
-    # failing Metron sets its own FakeMetron in its setup, which runs after this.
+    # FakeMetron, for tests that need to avoid network calls.
     setup do
       MetronImport.client = FakeMetron.new
       MetronImport.interactive_client = FakeMetron.new

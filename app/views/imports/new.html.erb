@@ -1,7 +1,4 @@
-<%# Import a series from Metron. Two ways in: the dialog on Add comics, which
-    loads only the "metron_results" frame from this page, or this page on its
-    own (no JavaScript, or after an import error). Search is a GET, so results
-    have their own URL; Import is a POST. %>
+<%# Import a series from Metron. %>
 <%= render "shared/page_header", title: "Import a series",
            lead: "Find a series on Metron and bring in every issue, then tick the ones you own.",
            breadcrumbs: [ [ "Dashboard", dashboard_path ], [ "Add comics", new_comic_path ] ] %>

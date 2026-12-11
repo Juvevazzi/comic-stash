@@ -1,5 +1,4 @@
-# A series: one run of a title, like Paper Moons Vol. 2. Shared by every
-# user; what each user owns lives in CollectionItem.
+# A series: one run of a title.
 class Series < ApplicationRecord
   belongs_to :publisher, optional: true
   belongs_to :added_by, class_name: "User", optional: true
@@ -18,17 +17,15 @@ class Series < ApplicationRecord
   validates :metron_id, uniqueness: true, allow_nil: true
   validate :ends_after_it_began
 
-  # A to Z the way a shop files them: "The Long Box Kids" under L.
   scope :alphabetical, -> { order(:sort_name, :year_began) }
 
-  # "Paper Moons Vol. 2"; volume 1 (or unknown) is just the name.
   def display_name
     volume.to_i > 1 ? "#{name} Vol. #{volume}" : name
   end
 
   TONES = %i[cyan magenta yellow].freeze
 
-  # A colour for the placeholder covers, picked from the id so it never changes.
+  # A colour for the placeholder covers
   def self.tone_for(id) = TONES[id.to_i % TONES.size]
 
   def tone = self.class.tone_for(id)
@@ -40,23 +37,18 @@ class Series < ApplicationRecord
       ORDER BY i.sort_number NULLS LAST, i.id LIMIT 1) AS cover_url
   SQL
 
-  # Series with their cover_url, worked out in the same query.
+  # Series with their cover_url
   scope :with_cover, -> { select("series.*", COVER_SELECT) }
 
-  # The cover to show for this series: its first issue's cover, or nil for
-  # the placeholder. Free on series loaded with_cover or through Stash#series;
-  # one small query otherwise.
+  # The cover to show for this series.
   def cover_url
     return self[:cover_url] if has_attribute?(:cover_url)
 
     issues.where.not(image_url: [ nil, "" ]).order(:sort_number, :id).pick(:image_url)
   end
 
-  # "2019–present", "2021–2023".
   def years = year_began ? "#{year_began}–#{year_end || "present"}" : "Year unknown"
 
-  # Released issues you own. Only on series loaded through Stash#series,
-  # which counts released_count and missing_count in the database.
   def owned_count = self[:released_count].to_i - self[:missing_count].to_i
 
   private

@@ -1,7 +1,6 @@
 require "test_helper"
 
-# Help (topic and search in the URL), Terms and Privacy (contents list
-# matches the sections), and the branded error pages.
+# Help (topic and search in the URL), Terms and Privacy (contents list matches the sections), and the branded error pages.
 class HelpAndLegalTest < ActionDispatch::IntegrationTest
   test "help lists every answer with the first one open" do
     get help_path

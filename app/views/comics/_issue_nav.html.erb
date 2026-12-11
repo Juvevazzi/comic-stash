@@ -1,6 +1,4 @@
-<%# Previous and next issue of this series. At either end the button becomes
-    plain text, so there is never a link that goes nowhere.
-    Locals: previous_issue, next_issue (nil at either end). %>
+<%# Previous and next issue of this series. At either end the button becomes plain text, so there is never a link that goes nowhere. %>
 <nav class="cs-issue-nav" aria-label="Issues in this series">
   <% if previous_issue %>
     <%= link_to comic_path(previous_issue), class: "btn btn-secondary", rel: "prev" do %>

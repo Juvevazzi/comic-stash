@@ -1,6 +1,6 @@
 require "test_helper"
 
-# Tests for the front-end stage: every wireframe page renders with the right layout, title and heading. Once a page is wired to real models these stay and grow into proper controller tests.
+# Tests for the front-end.
 class StaticPagesTest < ActionDispatch::IntegrationTest
   APP_PAGES = {
     "/dashboard" => "Welcome back",
@@ -12,7 +12,7 @@ class StaticPagesTest < ActionDispatch::IntegrationTest
     "/profile" => "Your profile"
   }.freeze
 
-  # One generated test per page, so a failure names the page that broke.
+  # One generated test per page
   APP_PAGES.each do |path, heading|
     test "#{path} renders inside the app shell" do
       sign_in_as users(:ricardo)
@@ -24,7 +24,7 @@ class StaticPagesTest < ActionDispatch::IntegrationTest
     end
   end
 
-  # View issue's URL holds a real issue id, so it gets its own test.
+  # View issue's URL holds a real issue id.
   test "View issue renders inside the app shell" do
     sign_in_as users(:ricardo)
     get comic_path(issues(:paper_moons_1))

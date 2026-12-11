@@ -1,6 +1,4 @@
-<%# Search results (wireframes: SERP - Desktop / Mobile). Three sections:
-    your series, your issues, and series from the catalogue you don't have.
-    The tabs are links, so each tab is its own URL. %>
+<%# Search results page%>
 <% term = @search.term %>
 <%= render "shared/page_header",
            title: @search.blank? ? "Search your stash" : "Results for “#{term}”",

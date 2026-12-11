@@ -1,8 +1,6 @@
 require "test_helper"
 
-# The Content Security Policy tells the browser to run only scripts and
-# styles that come from Comic Stash itself, or that carry the session's
-# nonce. Injected <script> tags (cross-site scripting) don't run.
+# Tests the Content Security Policy header and the nonce on the page's own scripts.
 class SecurityHeadersTest < ActionDispatch::IntegrationTest
   test "every page sends a Content Security Policy" do
     get login_path

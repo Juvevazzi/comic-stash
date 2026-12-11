@@ -1,7 +1,6 @@
 require "test_helper"
 
-# The dashboard, from Ricardo's fixture stash: Paper Moons #1, #2 and #4
-# owned, #3 on the hunt list, #5 out next month.
+# Tests the dashboard page, which shows the user's collection stats, the closest-to-complete run and its gap, and the next issue in each series.
 class DashboardTest < ActionDispatch::IntegrationTest
   setup { sign_in_as users(:ricardo) }
 

@@ -1,5 +1,4 @@
 <%# Log in page. %>
-<%# TODO: Add dark mode toggle %>
 
 <% content_for :title, "Log in" %>
 
@@ -11,13 +10,12 @@
   <%= render "sessions/run_preview" %>
 <% end %>
 
-<%# Top-right link (moves under the form on mobile) %>
+<%# Top-right link %>
 <% content_for :switch do %>
   <span>New to Comic Stash?</span>
   <%= link_to "Create an account", signup_path %>
 <% end %>
 
-<%# Field names match the Rails 8 authentication generator. %>
 <%= form_with url: login_path, class: "cs-panel cs-auth-card-form", "aria-labelledby": "login-title" do |f| %>
   <div>
     <h1 id="login-title" class="mb-2">Welcome back</h1>

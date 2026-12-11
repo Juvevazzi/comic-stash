@@ -1,6 +1,6 @@
 import { Controller } from "@hotwired/stimulus";
 
-// "Add to hunt list" toggle (shared/_hunt_button).
+// "Add to hunt list" toggle.
 export default class extends Controller {
   static targets = ["label"];
   static values = { on: Boolean };

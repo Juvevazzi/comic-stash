@@ -1,7 +1,3 @@
-# Forgotten passwords (wireframes: Forgot password, Check your email) and the
-# page the emailed link opens. From the Rails 8 generator: the link carries a
-# signed token that expires after 15 minutes and stops working as soon as
-# the password changes, so it can only be used once.
 class PasswordsController < ApplicationController
   layout "public"
 
@@ -14,10 +10,7 @@ class PasswordsController < ApplicationController
   def new
   end
 
-  # POST /forgot-password. Always goes on to "Check your email", whether or
-  # not there's an account, so this page can't be used to find out who has
-  # one. It redirects rather than renders, because Turbo only follows a form
-  # to a new page when the response is a redirect.
+  # POST /forgot-password.
   def create
     email = params[:email].to_s.strip.downcase
     if (user = User.find_by(email_address: email))

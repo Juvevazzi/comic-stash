@@ -1,8 +1,6 @@
 import { Controller } from "@hotwired/stimulus";
 
-// Light, Dark or Match my device on your profile. The theme itself lives in
-// the browser (localStorage, read by the script in layouts/_head), so this
-// ticks the option that's really in use and applies a new choice at once.
+// Light, Dark or Match my device on your profile.
 export default class extends Controller {
   static targets = ["choice"];
 

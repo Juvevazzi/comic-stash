@@ -1,5 +1,4 @@
-<%# Metron search results, in a Turbo Frame so the Import a series dialog
-    can load just this part of imports/new. Uses @q, @results, @imported, @error. %>
+<%# Metron search results, in a Turbo Frame so the Import a series dialog can load just this part of imports/new. %>
 <%= turbo_frame_tag "metron_results" do %>
   <% if @error %>
     <div class="alert alert-danger" role="alert"><%= icon("exclamation-octagon") %><span><%= @error %></span></div>

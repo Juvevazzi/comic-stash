@@ -1,6 +1,6 @@
 require "csv"
 
-# Export CSV on your profile: every issue in your series, with your status.
+# Export CSV on profile: every issue in series, with status.
 class ExportsController < ApplicationController
   HEADERS = [ "Series", "Issue", "Title", "Publisher", "Cover date", "Cover artist", "Status" ].freeze
 
