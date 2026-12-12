@@ -69,4 +69,4 @@ gem "csv", "~> 3.3"
 # My own library: run-gap maths and the Metron API client.
 gem "longbox", path: "gems/longbox"
 
-gem "resend", "~> 1.22"
+gem "resend", "~> 1.23"
