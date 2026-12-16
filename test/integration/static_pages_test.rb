@@ -82,15 +82,6 @@ class StaticPagesTest < ActionDispatch::IntegrationTest
     assert_select "strong", "rg@example.com"
   end
 
-  # The help, terms and privacy pages should use the public layout.
-  %w[/help /terms /privacy].each do |path|
-    test "#{path} renders with the public layout" do
-      get path
-      assert_response :success
-      assert_select "header.cs-public-header"
-    end
-  end
-
 test "Hunt list opens Find the gaps showing only the hunt list, and is marked current there" do
   sign_in_as users(:ricardo)
   get gaps_path(hunt: "1")

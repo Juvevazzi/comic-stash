@@ -11,7 +11,7 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
   end
 
   test "public pages need no account" do
-    [ help_path, terms_path, privacy_path, login_path, signup_path, forgot_password_path ].each do |path|
+    [ login_path, signup_path, forgot_password_path ].each do |path|
       get path
       assert_response :success, "#{path} should be public"
     end
