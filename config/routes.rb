@@ -39,11 +39,6 @@ Rails.application.routes.draw do
     resource :export, only: :show # GET /profile/export.csv
   end
 
-  # Static content
-  get "help", to: "pages#help", as: :help
-  get "terms", to: "pages#terms", as: :terms
-  get "privacy", to: "pages#privacy", as: :privacy
-
   # Branded error pages (config.exceptions_app in config/application.rb).
   # via: :all because a failed POST or PATCH arrives here with its own method.
   %w[404 422 500].each do |code|
