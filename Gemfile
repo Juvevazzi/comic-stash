@@ -64,7 +64,7 @@ end
 
 gem "cssbundling-rails", "~> 1.4"
 
-gem "csv", "~> 3.3"
+gem "csv", "~> 3.4"
 
 # My own library: run-gap maths and the Metron API client.
 gem "longbox", path: "gems/longbox"
